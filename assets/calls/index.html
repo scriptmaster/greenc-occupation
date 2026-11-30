@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https: http://127.0.0.1:* http://localhost:* http://[::1]:* wss: ws://127.0.0.1:* ws://localhost:* ws://[::1]:*; media-src blob:; base-uri 'none'; form-action 'none'">
+  <title>Occupation Calls</title>
+  <link rel="stylesheet" href="calls.css">
+  <script type="module" src="calls.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <h1>Calls</h1>
+        <p class="intro" id="intro">Start a private room or join one with an invite code.</p>
+      </div>
+      <div class="badges">
+        <span id="service" class="connection" data-state="idle" hidden>Sign in to use the room directory</span>
+        <span id="connection" class="connection" data-state="idle">Not in a room</span>
+      </div>
+    </header>
+    <div class="calls-layout" id="calls-layout">
+      <aside id="directory" class="directory" aria-label="Call directory" hidden>
+        <label for="lobby-search">Find in rooms and lobby</label>
+        <input id="lobby-search" type="search" placeholder="Name or email" autocomplete="off">
+        <section aria-labelledby="rooms-title">
+          <div class="section-title">
+            <h2 id="rooms-title">Rooms</h2>
+            <button id="directory-refresh" type="button">Refresh</button>
+          </div>
+          <div id="room-list" class="directory-list"></div>
+          <div id="create-room" class="directory-create" hidden>
+            <button id="create-managed" type="button" class="primary">Create room</button>
+          </div>
+        </section>
+        <section aria-labelledby="lobby-title">
+          <div class="section-title"><h2 id="lobby-title">Lobby</h2></div>
+          <div id="lobby-list" class="directory-list"></div>
+        </section>
+      </aside>
+      <div class="call-main">
+    <section class="room legacy-room" id="code-entry" aria-label="Room">
+      <label for="room-code">Invite code</label>
+      <div class="toolbar">
+        <input id="room-code" autocomplete="off" spellcheck="false" maxlength="32" aria-describedby="room-note">
+        <button id="join" type="button" class="primary">Join room</button>
+        <button id="create" type="button">Start new room</button>
+        <button id="copy" type="button">Copy code</button>
+      </div>
+    </section>
+    <section id="room-details" class="room managed-room" aria-labelledby="room-title" hidden>
+      <div class="section-title">
+        <div>
+          <h2 id="room-title">Choose a room</h2>
+          <p id="room-summary"></p>
+        </div>
+        <div class="toolbar" id="room-actions"></div>
+      </div>
+      <div id="room-participants" class="directory-list"></div>
+    </section>
+    <p id="room-note" role="status" aria-live="polite">Send the code only to the person you want to call.</p>
+    <section class="stage" aria-label="Call video">
+      <div id="placeholder" class="placeholder">
+        <span class="placeholder-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="6" width="12" height="12" rx="3"></rect><path d="m15 10 5-3v10l-5-3"></path>
+          </svg>
+        </span>
+        <strong>No incoming video</strong>
+        <span>The other participant’s camera or shared screen will appear here.</span>
+      </div>
+      <figure id="remote-screen" hidden><video playsinline></video><figcaption>Shared screen</figcaption></figure>
+      <figure id="remote-camera" hidden><video playsinline></video><figcaption>Remote camera</figcaption></figure>
+      <figure id="local-preview" hidden><video autoplay muted playsinline></video><figcaption>You</figcaption></figure>
+      <audio id="remote-audio" autoplay></audio>
+    </section>
+    <footer class="toolbar" aria-label="Call controls">
+      <button id="microphone" type="button" aria-pressed="false" disabled>Turn on microphone</button>
+      <button id="camera" type="button" aria-pressed="false" disabled>Turn on camera</button>
+      <button id="screen" type="button" aria-pressed="false" disabled>Share screen</button>
+      <button id="resume-audio" type="button" hidden>Enable playback</button>
+      <button id="leave" type="button" class="leave" disabled>Leave room</button>
+    </footer>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
